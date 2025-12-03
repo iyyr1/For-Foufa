@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>I Love You Foufa 💖🦋✨</title>
+    <style>
+        /* إعدادات الصفحة */
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            position: relative;
+        }
+
+        /* الحاوية الرئيسية */
+        .box {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* مربع الباركود */
+        .qr-box {
+            position: absolute;
+            z-index: 10;
+            padding: 10px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 0, 123, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-box img {
+            width: 130px;
+            height: 130px;
+            display: block;
+            border-radius: 5px;
+        }
+
+        /* حلقة النص */
+        .text-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotateText 20s linear infinite;
+        }
+
+        .text-ring span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            color: #ea80b0;
+            font-size: 1.5rem; 
+            font-weight: bold;
+            text-shadow: 0 0 5px #ff007b, 0 0 15px #ff007b;
+            white-space: nowrap;
+        }
+
+        @keyframes rotateText {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- 🦋 إعدادات الفراشات المتطايرة 🦋 --- */
+        .butterfly-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            fill: #ff69b4;
+            opacity: 0.8; /* جعلتها أوضح قليلاً */
+            filter: drop-shadow(0 0 8px #ff69b4);
+            
+            /* دمج ثلاث حركات: رفرفة، حركة أفقية، حركة عمودية */
+            animation: 
+                flap 0.2s ease-in-out infinite alternate,
+                moveX var(--durationX) ease-in-out infinite alternate,
+                moveY var(--durationY) ease-in-out infinite alternate;
+        }
+
+        /* رفرفة سريعة للأجنحة */
+        @keyframes flap {
+            0% { transform: scaleX(1) translateY(0); }
+            100% { transform: scaleX(0.4) translateY(-2px); }
+        }
+
+        /* حركة عشوائية أفقية */
+        @keyframes moveX {
+            0% { left: var(--startX); }
+            100% { left: var(--endX); }
+        }
+
+        /* حركة عشوائية عمودية */
+        @keyframes moveY {
+            0% { top: var(--startY); }
+            100% { top: var(--endY); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="butterfly-container" id="butterflyContainer"></div>
+
+    <div class="box">
+        <div class="qr-box">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/_5GOjjcOSaM?si=Ukbk7QJ4OiWZQmrm" alt="QR Code">
+        </div>
+        <div class="text-ring" id="textRing"></div>
+    </div>
+
+    <script>
+        // --- النص الدائري (الثابت والموزون) ---
+        const text = "I Love You Foufa 🩷 I Love You Foufa 🩷 I Love You Foufa 🩷 "; 
+        const textRing = document.getElementById('textRing');
+        
+        textRing.innerHTML = text.split("").map((char, i) => {
+            const deg = i * (360 / text.length); 
+            return `<span style="transform: translate(-50%, -50%) rotate(${deg}deg) translateY(-115px);">${char}</span>`;
+        }).join("");
+
+        // --- 🦋 الفراشات المتطايرة (المحسن) 🦋 ---
+        const butterflyContainer = document.getElementById('butterflyContainer');
+        const numberOfButterflies = 50; // ✅ زدنا العدد لـ 50
+        const butterflySVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,2 C12,2 10,4 10,6 C10,8 12,10 12,10 C12,10 14,8 14,6 C14,4 12,2 12,2 Z M8,8 C6,6 2,7 2,11 C2,15 6,17 8,16 C8,16 6,18 4,20 C2,22 6,22 8,20 C10,18 11,14 11,14 M16,8 C18,6 22,7 22,11 C22,15 18,17 16,16 C16,16 18,18 20,20 C22,22 18,22 16,20 C14,18 13,14 13,14"/></svg>`;
+
+        for (let i = 0; i < numberOfButterflies; i++) {
+            const btn = document.createElement('div');
+            btn.classList.add('butterfly');
+            btn.innerHTML = butterflySVG;
+            
+            // تحديد نقاط بداية ونهاية عشوائية للحركة لتبدو وكأنها تطير عبر الشاشة
+            const startX = Math.random() * 100;
+            const endX = Math.random() * 100;
+            const startY = Math.random() * 100;
+            const endY = Math.random() * 100;
+
+            // سرعات عشوائية للحركة (بين 10 و 25 ثانية)
+            const durationX = 10 + Math.random() * 15;
+            const durationY = 10 + Math.random() * 15;
+
+            // تعيين المتغيرات لكل فراشة
+            btn.style.setProperty('--startX', `${startX}%`);
+            btn.style.setProperty('--endX', `${endX}%`);
+            btn.style.setProperty('--startY', `${startY}%`);
+            btn.style.setProperty('--endY', `${endY}%`);
+            
+            btn.style.setProperty('--durationX', `${durationX}s`);
+            btn.style.setProperty('--durationY', `${durationY}s`);
+
+            // موقع البداية المبدئي
+            btn.style.left = `${startX}%`;
+            btn.style.top = `${startY}%`;
+
+            butterflyContainer.appendChild(btn);
+        }
+    </script>
+
+</body>
+</html>
